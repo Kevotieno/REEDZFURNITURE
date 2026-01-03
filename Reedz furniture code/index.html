@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REEDZ FURNITURE | Custom Craftsmanship in Katani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Serif:ital@0;1&display=swap');
+        
+        :root {
+            --brand-red: #C52828;
+            --brand-yellow: #D4AF37; 
+            --brand-green: #2D5A27;
+            --bg-light: #FDFDFB;
+            --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            background-color: var(--bg-light);
+            color: #1a1a1a;
+            scroll-behavior: smooth;
+        }
+
+        .serif { font-family: 'Instrument Serif', serif; }
+
+        /* Custom Beauty & Aesthetic Enhancements */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+            transition: var(--transition-smooth);
+        }
+
+        .hero-text {
+            text-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            animation: fadeInBlur 1.2s ease-out;
+        }
+
+        @keyframes fadeInBlur {
+            from { opacity: 0; filter: blur(10px); transform: translateY(20px); }
+            to { opacity: 1; filter: blur(0); transform: translateY(0); }
+        }
+
+        .product-card {
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.12), 0 18px 36px -18px rgba(0, 0, 0, 0.08);
+            border-color: var(--brand-yellow);
+        }
+
+        .btn-hover {
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-hover:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px -5px rgba(197, 40, 40, 0.3);
+        }
+
+        .btn-hover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-hover:hover::after {
+            left: 100%;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40%;
+            height: 3px;
+            background: var(--brand-yellow);
+            margin: 0.75rem auto;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .product-card:hover .section-title::after {
+            width: 100%;
+        }
+
+        .workshop-bg {
+            background: linear-gradient(rgba(45, 90, 39, 0.94), rgba(45, 90, 39, 0.88)), 
+                        url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=1200');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-light); }
+        ::-webkit-scrollbar-thumb { background: #e2e2e2; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--brand-yellow); }
+
+    </style>
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="bg-[#2D5A27] text-white py-2.5 px-6 text-[10px] md:text-xs flex justify-between items-center font-semibold tracking-[0.15em] uppercase border-b border-white/5">
+        <span class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-[#D4AF37]"></i> Katani, Syokimau</span>
+        <span class="hidden lg:inline">Bespoke furniture crafted to your exact design</span>
+        <a href="tel:0798261332" class="flex items-center gap-2 hover:text-[#D4AF37] transition">
+            <i class="fa-solid fa-phone"></i> 0795575300
+        </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav sticky top-0 w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer">
+                <div class="h-10 w-10 bg-[#C52828] rounded-xl flex items-center justify-center text-white font-bold transform group-hover:rotate-12 transition-all duration-500 shadow-lg shadow-red-900/20">R</div>
+                <div class="text-2xl font-extrabold tracking-tighter serif text-[#C52828]">REEDZ FURNITURE</div>
+            </div>
+            
+            <div class="hidden md:flex space-x-10 font-bold text-[11px] uppercase tracking-widest text-zinc-600">
+                <a href="#" class="hover:text-[#C52828] transition relative group">Beds
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#C52828] transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#" class="hover:text-[#C52828] transition relative group">Sofa Sets
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#C52828] transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#" class="hover:text-[#C52828] transition relative group">Shoe Racks
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#C52828] transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#custom" class="text-[#2D5A27] font-black border-b-2 border-[#D4AF37]/50 hover:border-[#D4AF37] transition-all">Custom Orders</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/254798261332" class="bg-[#D4AF37] text-white px-6 py-2.5 rounded-full text-[10px] font-black btn-hover shadow-lg shadow-yellow-700/20 hidden sm:block uppercase tracking-widest">Start Project</a>
+                <button class="md:hidden text-2xl text-[#C52828]"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative h-[85vh] flex items-center overflow-hidden">
+        <div class="absolute inset-0 scale-110">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=2000" 
+                 class="w-full h-full object-cover" alt="Modern Living">
+            <div class="absolute inset-0 bg-gradient-to-r from-white via-white/50 to-transparent"></div>
+        </div>
+        
+        <div class="relative container mx-auto px-6">
+            <div class="max-w-2xl hero-text">
+                <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full border border-[#D4AF37]/40 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-[#C52828] animate-pulse"></span>
+                    <span class="text-[9px] font-black uppercase tracking-[0.3em] text-[#2D5A27]">Katani's Master Craftsmen</span>
+                </div>
+                <h1 class="serif text-6xl md:text-9xl mb-6 leading-[0.85] text-[#C52828]">Bespoke<br><span class="text-[#2D5A27]">Elegance.</span></h1>
+                <p class="text-lg md:text-2xl mb-12 text-gray-700 leading-relaxed font-normal max-w-lg opacity-90">
+                    Your vision, handcrafted. From luxury beds to artistic storage, we redefine Kenyan living through quality.
+                </p>
+                <div class="flex flex-wrap gap-5">
+                    <a href="#shop" class="bg-[#C52828] text-white px-10 py-5 rounded-full font-bold btn-hover shadow-2xl shadow-red-900/30 flex items-center gap-4 uppercase text-xs tracking-widest">
+                        View Catalog <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="tel:0798261332" class="bg-white/80 backdrop-blur text-[#2D5A27] border-2 border-[#2D5A27] px-10 py-5 rounded-full font-bold hover:bg-[#2D5A27] hover:text-white transition-all duration-500 uppercase text-xs tracking-widest shadow-xl">
+                        Call Workshop
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workshop Section -->
+    <section id="custom" class="workshop-bg py-28 px-6 text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+            <div class="relative group">
+                <div class="absolute -top-10 -left-10 w-40 h-40 border-l-[6px] border-t-[6px] border-[#D4AF37] opacity-40 group-hover:scale-110 transition-transform duration-700"></div>
+                <div class="relative overflow-hidden rounded-[2.5rem] shadow-2xl rotate-1 group-hover:rotate-0 transition-all duration-700">
+                    <img src="https://images.unsplash.com/photo-1503174971373-b1f69850bbd6?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-1000" alt="Workshop">
+                </div>
+                <div class="absolute -bottom-8 -right-8 bg-[#C52828] p-8 rounded-[2rem] shadow-2xl border-4 border-white/10">
+                    <span class="block text-4xl font-black serif">15+</span>
+                    <span class="text-[9px] uppercase tracking-widest font-black opacity-80">Years of Craft</span>
+                </div>
+            </div>
+            <div class="hero-text">
+                <h2 class="serif text-6xl md:text-7xl mb-8 leading-tight">Your Design,<br><span class="text-[#D4AF37] italic">Our Hands.</span></h2>
+                <p class="text-xl opacity-90 mb-12 leading-loose font-light">
+                    Every piece of timber is selected for its character, and every joint is built for a lifetime. Our workshop in Katani is where your dream home takes shape.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
+                    <div class="flex items-center gap-4 group">
+                        <div class="h-12 w-12 rounded-2xl bg-white/10 flex items-center justify-center group-hover:bg-[#D4AF37] transition-colors"><i class="fa-solid fa-ruler-combined"></i></div>
+                        <span class="font-bold tracking-tight">Custom Sizing</span>
+                    </div>
+                    <div class="flex items-center gap-4 group">
+                        <div class="h-12 w-12 rounded-2xl bg-white/10 flex items-center justify-center group-hover:bg-[#D4AF37] transition-colors"><i class="fa-solid fa-couch"></i></div>
+                        <span class="font-bold tracking-tight">Premium Fabrics</span>
+                    </div>
+                    <div class="flex items-center gap-4 group">
+                        <div class="h-12 w-12 rounded-2xl bg-white/10 flex items-center justify-center group-hover:bg-[#D4AF37] transition-colors"><i class="fa-solid fa-truck-fast"></i></div>
+                        <span class="font-bold tracking-tight">Local Delivery</span>
+                    </div>
+                    <div class="flex items-center gap-4 group">
+                        <div class="h-12 w-12 rounded-2xl bg-white/10 flex items-center justify-center group-hover:bg-[#D4AF37] transition-colors"><i class="fa-solid fa-tags"></i></div>
+                        <span class="font-bold tracking-tight">Fair Pricing</span>
+                    </div>
+                </div>
+                <a href="https://wa.me/254798261332" class="inline-block bg-[#D4AF37] text-white px-12 py-5 rounded-full font-black btn-hover shadow-2xl shadow-yellow-900/40 uppercase text-xs tracking-[0.2em]">Book Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="shop" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-24">
+            <span class="text-[#D4AF37] font-black text-xs uppercase tracking-[0.4em] block mb-4">Handpicked Selections</span>
+            <h2 class="serif text-6xl font-bold section-title">Built for Comfort</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+            <!-- Bed -->
+            <div class="product-card group bg-white rounded-[3rem] overflow-hidden p-4">
+                <div class="overflow-hidden rounded-[2.2rem] h-80 relative shadow-inner">
+                    <img src="https://images.unsplash.com/photo-1505693419173-42b9218a01b2?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" alt="Beds">
+                    <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></div>
+                    <span class="absolute top-6 left-6 bg-[#C52828] text-white text-[9px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest shadow-lg">Featured</span>
+                </div>
+                <div class="p-8">
+                    <h3 class="serif text-4xl mb-3 text-[#2D5A27]">Beds & Frames</h3>
+                    <p class="text-sm text-gray-500 mb-8 leading-relaxed font-light">Customizable sizes from 4x6 to King Size, crafted in high-density wood.</p>
+                    <div class="flex items-center justify-between border-t border-gray-50 pt-6">
+                        <span class="font-black text-[10px] uppercase tracking-widest text-[#D4AF37]">Custom Quote</span>
+                        <a href="https://wa.me/254798261332" class="h-12 w-12 bg-[#2D5A27] text-white rounded-full flex items-center justify-center hover:bg-[#C52828] transition-all duration-500 shadow-lg shadow-green-900/20"><i class="fa-solid fa-plus"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sofa -->
+            <div class="product-card group bg-white rounded-[3rem] overflow-hidden p-4">
+                <div class="overflow-hidden rounded-[2.2rem] h-80 relative shadow-inner">
+                    <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" alt="Sofa Sets">
+                    <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></div>
+                    <span class="absolute top-6 left-6 bg-[#D4AF37] text-white text-[9px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest shadow-lg">Special Offer</span>
+                </div>
+                <div class="p-8">
+                    <h3 class="serif text-4xl mb-3 text-[#2D5A27]">Sofa Sets</h3>
+                    <p class="text-sm text-gray-500 mb-8 leading-relaxed font-light">Premium velvet and leather finishes. Designed for maximum posture support.</p>
+                    <div class="flex items-center justify-between border-t border-gray-50 pt-6">
+                        <span class="font-black text-[10px] uppercase tracking-widest text-[#D4AF37]">Tailor Made</span>
+                        <a href="https://wa.me/254798261332" class="h-12 w-12 bg-[#2D5A27] text-white rounded-full flex items-center justify-center hover:bg-[#C52828] transition-all duration-500 shadow-lg shadow-green-900/20"><i class="fa-solid fa-plus"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shoe Racks -->
+            <div class="product-card group bg-white rounded-[3rem] overflow-hidden p-4">
+                <div class="overflow-hidden rounded-[2.2rem] h-80 relative shadow-inner">
+                    <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" alt="Shoe Racks">
+                    <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></div>
+                </div>
+                <div class="p-8">
+                    <h3 class="serif text-4xl mb-3 text-[#2D5A27]">Shoe Racks</h3>
+                    <p class="text-sm text-gray-500 mb-8 leading-relaxed font-light">Sleek, minimalist organizers designed to keep your entryway clean and stylish.</p>
+                    <div class="flex items-center justify-between border-t border-gray-50 pt-6">
+                        <span class="font-black text-[10px] uppercase tracking-widest text-[#D4AF37]">Workshop Ready</span>
+                        <a href="https://wa.me/254798261332" class="h-12 w-12 bg-[#2D5A27] text-white rounded-full flex items-center justify-center hover:bg-[#C52828] transition-all duration-500 shadow-lg shadow-green-900/20"><i class="fa-solid fa-plus"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0a0a0a] text-white py-32 px-6 border-t-[12px] border-[#D4AF37]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-24">
+            <div>
+                <div class="text-5xl font-black serif text-[#C52828] mb-8">REEDZ.</div>
+                <p class="opacity-50 leading-loose mb-10 text-sm font-light">
+                    Katani's leading furniture workshop. We believe that everyone deserves a home that reflects their personality through quality craftsmanship.
+                </p>
+                <div class="flex space-x-5">
+                    <a href="#" class="h-14 w-14 border border-white/10 rounded-2xl flex items-center justify-center hover:bg-[#C52828] hover:border-[#C52828] transition-all duration-500"><i class="fa-brands fa-facebook-f text-lg"></i></a>
+                    <a href="#" class="h-14 w-14 border border-white/10 rounded-2xl flex items-center justify-center hover:bg-[#C52828] hover:border-[#C52828] transition-all duration-500"><i class="fa-brands fa-instagram text-lg"></i></a>
+                    <a href="https://wa.me/254798261332" class="h-14 w-14 border border-white/10 rounded-2xl flex items-center justify-center hover:bg-[#C52828] hover:border-[#C52828] transition-all duration-500"><i class="fa-brands fa-whatsapp text-lg"></i></a>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-12">
+                <div>
+                    <h4 class="font-black text-[10px] uppercase tracking-[0.3em] mb-10 text-[#D4AF37]">Showroom</h4>
+                    <ul class="space-y-6 opacity-50 text-xs font-bold uppercase tracking-widest">
+                        <li><a href="#" class="hover:text-[#C52828] transition">Beds</a></li>
+                        <li><a href="#" class="hover:text-[#C52828] transition">Sofas</a></li>
+                        <li><a href="#" class="hover:text-[#C52828] transition">Racks</a></li>
+                        <li><a href="#" class="hover:text-[#C52828] transition">Workshop</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-black text-[10px] uppercase tracking-[0.3em] mb-10 text-[#D4AF37]">Contact</h4>
+                    <ul class="space-y-6 opacity-50 text-xs font-bold uppercase tracking-widest">
+                        <li><a href="tel:0798261332" class="hover:text-[#C52828] transition">Call Us</a></li>
+                        <li><a href="https://wa.me/254798261332" class="hover:text-[#C52828] transition">WhatsApp</a></li>
+                        <li><a href="#" class="hover:text-[#C52828] transition">Location</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white/5 p-10 rounded-[3rem] border border-white/10 shadow-2xl">
+                <h4 class="font-black text-xs uppercase tracking-[0.3em] mb-8 flex items-center gap-3">
+                    <i class="fa-solid fa-envelope text-[#D4AF37]"></i> Get Updates
+                </h4>
+                <p class="text-[11px] opacity-40 mb-8 leading-relaxed">Join our mailing list to see our latest workshop creations and offers.</p>
+                <div class="flex flex-col gap-4">
+                    <input type="email" placeholder="Email Address" class="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-xs focus:ring-2 focus:ring-[#D4AF37] focus:outline-none transition-all">
+                    <button class="bg-[#C52828] text-white py-4 rounded-2xl font-black uppercase text-[10px] tracking-widest btn-hover shadow-xl">Subscribe Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-24 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-[9px] uppercase tracking-[0.4em] opacity-30 gap-6">
+            <p>&copy; 2025 REEDZ FURNITURE. Hand-built in Katani, Kenya.</p>
+            <div class="flex gap-8">
+                <span>Terms</span>
+                <span>Privacy</span>
+                <span>Craftsmanship First</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
